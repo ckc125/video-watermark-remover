@@ -1,0 +1,78 @@
+appId: com.xpuzi.video-watermark-remover
+productName: X铺子-视频字幕擦除工具
+copyright: Copyright © 2026 XPuzi
+
+directories:
+  buildResources: build
+  output: release
+
+files:
+  - out/**
+  - package.json
+
+# 全平台共用资源（二进制/模型/推理脚本）
+extraResources:
+  - from: resources/bin
+    to: bin
+  - from: resources/models
+    to: models
+  - from: sidecar
+    to: sidecar
+    filter:
+      - 'sttn/*.py'
+      - 'sttn/__pycache__/**'
+
+win:
+  executableName: X铺子-视频字幕擦除工具
+  icon: build/icon.ico
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+    - target: zip
+      arch: [x64]
+  # Windows 版 ffmpeg（.exe 后缀，由 src/main/paths.ts 按平台解析）
+  extraResources:
+    - from: resources/ffmpeg.exe
+      to: ffmpeg.exe
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: X铺子-视频字幕擦除工具
+  uninstallDisplayName: X铺子-视频字幕擦除工具
+  deleteAppDataOnUninstall: false
+  installerLanguages: ['zh-CN', 'en-US']
+
+portable:
+  artifactName: '${productName}-Portable-${version}.${ext}'
+
+# ---------------------------------------------------------------------------
+# macOS
+# 需在 macOS 上执行打包（dmg 依赖 hdiutil）。构建前先运行 scripts/build-mac.sh，
+# 它会生成 resources/ffmpeg 与 resources/bin/lama/lama/lama-sidecar（无 .exe 后缀）。
+# ---------------------------------------------------------------------------
+mac:
+  category: public.app-category.video
+  # 1024x1024 PNG，electron-builder 在 macOS 上会自动转换为 icns
+  icon: build/icon-1024.png
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+    - target: zip
+      arch: [x64, arm64]
+  extraResources:
+    - from: resources/ffmpeg
+      to: ffmpeg
+
+dmg:
+  artifactName: '${productName}-${version}-${arch}.${ext}'

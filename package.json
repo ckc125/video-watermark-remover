@@ -1,0 +1,38 @@
+{
+  "name": "video-watermark-remover",
+  "productName": "X铺子-视频字幕擦除工具",
+  "version": "0.1.0",
+  "description": "X铺子-视频字幕擦除工具 · 基于 STTN / LaMa",
+  "main": "./out/main/index.js",
+  "author": "XPuzi",
+  "license": "Proprietary",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "dist": "electron-vite build && electron-builder --win dir --x64",
+    "dist:win": "electron-vite build && electron-builder --win nsis zip --x64",
+    "dist:mac": "electron-vite build && electron-builder --mac dmg zip",
+    "dist:mac:dir": "electron-vite build && electron-builder --mac dir",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.web.json"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "element-plus": "^2.8.6",
+    "pinia": "^2.2.4",
+    "vue": "^3.5.12",
+    "vue-router": "^4.4.5"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-vue": "^5.1.4",
+    "electron": "^30.5.1",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.9",
+    "vue-tsc": "^2.1.10"
+  }
+}

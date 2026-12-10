@@ -1,0 +1,129 @@
+/* ========== X铺子 主题变量 — 参考 LOGO 深绿+金色 ========== */
+:root {
+  /* LOGO 主色系 */
+  --xp-green-900: #2d3a22;
+  --xp-green-800: #3e4e30;
+  --xp-green-700: #4a5d3a;   /* LOGO 主背景绿 */
+  --xp-green-600: #5c7049;
+  --xp-green-500: #6d8258;
+  --xp-green-400: #8ea27a;
+  --xp-green-100: #eef2ea;
+
+  /* 金色系（强调/高亮） */
+  --xp-gold-600: #b8963d;
+  --xp-gold-500: #c9a951;   /* LOGO 的金色 X */
+  --xp-gold-400: #d4b76a;
+  --xp-gold-300: #e5c885;
+
+  /* 应用级主色（Element Plus 覆盖） */
+  --xp-primary: #4a5d3a;      /* 深绿 */
+  --xp-primary-light: #6d8258;
+  --xp-primary-dark: #3e4e30;
+  --xp-accent: #c9a951;       /* 金色强调 */
+
+  /* 背景 */
+  --xp-bg: #f6f7f4;
+  --xp-surface: #ffffff;
+  --xp-surface-hover: #f2f4ef;
+  --xp-surface-active: #eef2ea;
+
+  /* 文字 */
+  --xp-text: #1d2129;
+  --xp-text-2: #4e5969;
+  --xp-text-3: #86909c;
+  --xp-text-4: #c9cdd4;
+
+  /* 边框 */
+  --xp-border: #e5e6e0;
+  --xp-border-light: #f0f1ec;
+
+  /* 覆盖 Element Plus 主题色 */
+  --el-color-primary: var(--xp-primary);
+  --el-color-primary-light-3: var(--xp-primary-light);
+  --el-color-primary-light-5: #8ea27a;
+  --el-color-primary-light-7: #b8c4aa;
+  --el-color-primary-light-8: #cdd5c3;
+  --el-color-primary-light-9: #eef2ea;
+  --el-color-primary-dark-2: var(--xp-primary-dark);
+
+  /* 覆盖 Element Plus 使用的文本颜色 */
+  --el-text-color-primary: var(--xp-text);
+  --el-text-color-regular: var(--xp-text-2);
+  --el-text-color-secondary: var(--xp-text-3);
+  --el-text-color-placeholder: var(--xp-text-4);
+
+  /* 覆盖 Element Plus 背景/边框 */
+  --el-bg-color: var(--xp-surface);
+  --el-bg-color-page: var(--xp-bg);
+  --el-border-color: var(--xp-border);
+  --el-border-color-light: var(--xp-border-light);
+}
+
+/* ========== 深色模式 ========== */
+html.dark {
+  --xp-bg: #1a1f16;
+  --xp-surface: #242a1e;
+  --xp-surface-hover: #2e3526;
+  --xp-surface-active: #3a4230;
+
+  --xp-text: #eef2ea;
+  --xp-text-2: #cdd5c3;
+  --xp-text-3: #8ea27a;
+  --xp-text-4: #5c7049;
+
+  --xp-border: #3a4230;
+  --xp-border-light: #2e3526;
+
+  /* Element Plus 深色覆盖 */
+  --el-color-primary: var(--xp-gold-500);
+  --el-color-primary-light-3: var(--xp-gold-400);
+  --el-color-primary-light-5: var(--xp-gold-300);
+  --el-color-primary-light-7: #f0dca0;
+  --el-color-primary-light-8: #f5e8bd;
+  --el-color-primary-light-9: #faf4dc;
+  --el-color-primary-dark-2: #9a7d2e;
+
+  --el-text-color-primary: var(--xp-text);
+  --el-text-color-regular: var(--xp-text-2);
+  --el-text-color-secondary: var(--xp-text-3);
+  --el-text-color-placeholder: var(--xp-text-4);
+
+  --el-bg-color: var(--xp-surface);
+  --el-bg-color-page: var(--xp-bg);
+  --el-border-color: var(--xp-border);
+  --el-border-color-light: var(--xp-border-light);
+
+  /* Element Plus 菜单/卡片/表格 深色 */
+  --el-menu-bg-color: var(--xp-surface) !important;
+  --el-card-bg-color: var(--xp-surface);
+  --el-card-border-color: var(--xp-border);
+}
+
+/* ========== 全局重置 ========== */
+html, body, #app { margin: 0; padding: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Roboto, sans-serif; }
+html, body { background: var(--xp-bg); color: var(--xp-text); }
+
+/* 滚动条美化 */
+*::-webkit-scrollbar { width: 5px; height: 5px; }
+*::-webkit-scrollbar-thumb { background: var(--xp-border); border-radius: 3px; }
+*::-webkit-scrollbar-thumb:hover { background: var(--xp-text-4); }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Element Plus 深色模式下的一些覆盖 */
+html.dark .el-menu { background: var(--xp-surface) !important; }
+html.dark .el-card { background: var(--xp-surface) !important; border-color: var(--xp-border) !important; }
+html.dark .el-dialog { background: var(--xp-surface) !important; }
+html.dark .el-input__wrapper,
+html.dark .el-textarea__inner,
+html.dark .el-select__wrapper,
+html.dark .el-input-number .el-input__wrapper {
+  background: var(--xp-surface-hover) !important;
+  box-shadow: 0 0 0 1px var(--xp-border) inset !important;
+}
+html.dark .el-slider__runway,
+html.dark .el-radio-button__inner,
+html.dark .el-checkbox__inner {
+  background: var(--xp-surface-hover) !important;
+}
+html.dark .el-message-box { background: var(--xp-surface) !important; }
+html.dark .el-tooltip__popper { background: var(--xp-green-900) !important; }
