@@ -61,6 +61,9 @@ mac:
   category: public.app-category.video
   # 1024x1024 PNG，electron-builder 在 macOS 上会自动转换为 icns
   icon: build/icon-1024.png
+  # 无 Developer ID 证书时使用 ad-hoc 签名（Apple Silicon 必须至少 ad-hoc 签名才能运行）；
+  # 有正式证书时删掉这一行，让 electron-builder 自动发现证书。
+  identity: '-'
   hardenedRuntime: true
   gatekeeperAssess: false
   entitlements: build/entitlements.mac.plist
