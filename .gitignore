@@ -23,6 +23,7 @@ resources/models/
 
 # 临时文件与调试脚本
 .tmp_*
+mac-build-kit.zip
 _*.ps1
 _procs.json
 .screenshots/
