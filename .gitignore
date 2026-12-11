@@ -17,6 +17,7 @@ sidecar/*.log
 # 运行时二进制与模型（体积超过 GitHub 单文件限制，需本地构建/下载）
 resources/ffmpeg.exe
 resources/ffmpeg
+resources/mac/
 resources/bin/
 resources/models/
 

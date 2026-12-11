@@ -328,7 +328,7 @@ async function launch(): Promise<void> {
   const pathOrScript = sttnSidecarPath()
   if (!pathOrScript) {
     throw new Error(
-      '未找到 STTN sidecar。请确保 resources/bin/lama/ 下有 lama-sidecar.exe。',
+      '未找到 STTN sidecar。请确保 resources/bin/lama/lama/ 下有 lama-sidecar（Windows 为 .exe）。',
     )
   }
 
@@ -346,13 +346,14 @@ async function launch(): Promise<void> {
     console.log(`[sttn] GPU 就绪: ${gpu.gpuName ?? 'NVIDIA'} (VRAM ${gpu.memoryMB ? (gpu.memoryMB / 1024).toFixed(1) + ' GB' : '?'}, driver ${gpu.driverVersion ?? '?'})`)
   }
 
-  const isExe = pathOrScript.toLowerCase().endsWith('.exe')
-  const args: string[] = isExe
-    ? [pathOrScript]
-    : [
+  // 只有 .py 脚本才需要交给 Python 解释器；PyInstaller 产物（Windows .exe / macOS 无后缀）直接执行
+  const isScript = pathOrScript.toLowerCase().endsWith('.py')
+  const args: string[] = isScript
+    ? [
         process.env.STTN_PYTHON || sttnSidecarPython() || (process.platform === 'darwin' ? 'python3' : 'python'),
         pathOrScript,
       ]
+    : [pathOrScript]
 
   const scriptDir = path.dirname(pathOrScript)
   const modelDir = sttnModelDir()
@@ -406,7 +407,7 @@ async function launch(): Promise<void> {
 
   // 等待 ready 消息（PyInstaller onedir 首次启动解压大体积文件可能较慢，给足 2 分钟）
   await new Promise<void>((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('STTN sidecar 启动超时（120s），请检查杀毒软件是否拦截或在任务管理器中查看 lama-sidecar.exe 是否仍在运行')), 120000)
+    const timer = setTimeout(() => reject(new Error('STTN sidecar 启动超时（120s），请检查杀毒软件是否拦截或在任务管理器中查看 lama-sidecar 是否仍在运行')), 120000)
     const checkReady = (line: string) => {
       try {
         const obj = JSON.parse(line)

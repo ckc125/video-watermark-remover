@@ -94,7 +94,8 @@ def _find_binary_upward(name: str, max_levels: int = 6) -> Optional[str]:
 
 
 def _ffmpeg_path() -> Optional[str]:
-    found = _find_binary_upward("ffmpeg.exe")
+    ext = ".exe" if sys.platform == "win32" else ""
+    found = _find_binary_upward(f"ffmpeg{ext}")
     if found:
         return found
     import shutil
@@ -816,7 +817,8 @@ def _probe_video_fps(ff: str, video_path: str) -> float:
 
 def _ffprobe_path() -> Optional[str]:
     """定位 ffprobe：与 ffmpeg 同级目录（打包态 resources/ 下），向上逐级查找。"""
-    found = _find_binary_upward("ffprobe.exe")
+    ext = ".exe" if sys.platform == "win32" else ""
+    found = _find_binary_upward(f"ffprobe{ext}")
     if found:
         return found
     import shutil

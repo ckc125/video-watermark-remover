@@ -32,10 +32,11 @@ def _progress(pct: float) -> None:
 
 def _ffmpeg_path() -> str:
     base = os.path.dirname(os.path.abspath(__file__))
+    ext = '.exe' if sys.platform == 'win32' else ''
     for cand in (
-        os.path.join(base, '..', 'resources', 'ffmpeg.exe'),
-        os.path.join(base, '..', '..', 'resources', 'ffmpeg.exe'),
-        os.path.join(os.path.dirname(sys.executable), 'ffmpeg.exe'),
+        os.path.join(base, '..', 'resources', f'ffmpeg{ext}'),
+        os.path.join(base, '..', '..', 'resources', f'ffmpeg{ext}'),
+        os.path.join(os.path.dirname(sys.executable), f'ffmpeg{ext}'),
     ):
         p = os.path.normpath(cand)
         if os.path.isfile(p):
